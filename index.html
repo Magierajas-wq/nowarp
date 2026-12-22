@@ -368,6 +368,61 @@
   .live { display: none; margin-top: 6px; color: #7CFC9A; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.8; transition: opacity .4s; }
   .live.show { display: block; }
   .staff-line { color: #ffd21f; transition: opacity .35s; }
+
+  /* nav labels never wrap, e.g. "O grze" stays on one line */
+  nav a, #menu a { white-space: nowrap; }
+  .nav > nav ul { flex-wrap: nowrap; }
+
+  /* BUGSQUAD PANEL */
+  .bug-panel { background: linear-gradient(160deg, var(--card), var(--bg-2)); border: 1px solid var(--border); border-radius: 20px; padding: 34px; max-width: 960px; margin: 0 auto; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+  .bug-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .bug-title { font-size: 2rem; margin: 0; }
+  .bug-title .w { color: var(--text); }
+  .bug-title .s { background: linear-gradient(90deg, var(--red), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(51,224,122,.1); border: 1px solid rgba(51,224,122,.35); color: #4ee88a; font-weight: 600; font-size: .85rem; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: #33e07a; box-shadow: 0 0 10px #33e07a; display: inline-block; }
+  .bug-lead { color: var(--muted); margin: 18px 0 22px; }
+  .bug-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .bug-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .bug-card h3 { font-size: .98rem; margin-bottom: 8px; letter-spacing: 0; }
+  .bug-card p { color: var(--muted); font-size: .92rem; }
+  .age { display: block; margin-top: 10px; color: var(--orange); font-weight: 600; font-size: .9rem; }
+  .bug-btn { margin-top: 26px; }
+  @media (max-width: 600px) { .bug-panel { padding: 22px; } .bug-title { font-size: 1.6rem; } }
+
+  /* MAC-STYLE TERMINAL WINDOW */
+  .term-window { width: min(640px, 100%); margin: 0 auto; background: #0b0b0d; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(225,29,42,.18); overflow: hidden; }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #17171a; border-bottom: 1px solid rgba(255,255,255,.06); position: relative; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .term-title { position: absolute; left: 0; right: 0; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; color: #8a8a90; pointer-events: none; }
+  .term-body { padding: 22px 24px 26px; min-height: 220px; }
+  .term { color: #ff8a3d; font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95rem; white-space: pre-wrap; margin: 0; min-height: 120px; line-height: 1.7; }
+  .cursor { color: #ff8a3d; font-family: ui-monospace, Menlo, Consolas, monospace; animation: blink 1s steps(2) infinite; }
+  .live { display: none; }
+  .live.show { display: block; }
+  .tbox-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .tbox { background: #141416; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 14px 16px; }
+  .tbox.wide { margin-top: 12px; }
+  .tlabel { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem; color: #8a8a90; text-transform: uppercase; letter-spacing: .5px; }
+  .tval { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; margin-top: 6px; color: #f5e9e6; font-size: .95rem; }
+  .tval.green { color: #33e07a; }
+  .tval.red { color: #ff4d4d; }
+  @media (max-width: 480px) { .tbox-row { grid-template-columns: 1fr; } .term-body { padding: 18px; } }
+
+  /* MATRIX STYLE STAFF LINE */
+  #staff { color: #00ff41 !important; text-shadow: 0 0 8px rgba(0,255,65,.7); letter-spacing: .5px; min-height: 1.4em; }
+  .tbox.wide { background: radial-gradient(ellipse at 50% 0%, rgba(0,255,65,.14), transparent 70%), #07100a; border-color: rgba(0,255,65,.28); }
+  .tbox.wide .tlabel { color: #00ff41; opacity: .85; }
+
+  /* START STEPS */
+  .step-num { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--orange)); display: grid; place-items: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.1rem; color: #fff; margin-bottom: 16px; box-shadow: 0 8px 22px rgba(225,29,42,.4); }
+  /* SOUND TOGGLE */
+  #soundBtn { margin-left: auto; margin-right: 6px; min-width: 44px; }
+  #styleBtn { margin-left: 0; }
+
+  .btn-group { background: linear-gradient(135deg, #00a2ff, #0077d9); color: #fff; box-shadow: 0 8px 28px rgba(0,162,255,.45); }
+  .btn-group:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(0,162,255,.6); }
 </style>
 </head>
 <body>
@@ -380,6 +435,7 @@
     <nav aria-label="Główna nawigacja">
       <ul id="menu">
         <li><a href="#o-grze">O grze</a></li>
+        <li><a href="#start">Start</a></li>
         <li><a href="#tworcy">Twórcy</a></li>
         <li><a href="#funkcje">Funkcje</a></li>
         <li><a href="#zasady">Zasady</a></li>
@@ -389,6 +445,7 @@
         <li><a href="https://discord.gg/m7MHXKcRma" class="nav-discord" target="_blank" rel="noopener">Discord</a></li>
       </ul>
     </nav>
+    <button type="button" class="style-btn" id="soundBtn" aria-pressed="false" aria-label="Dźwięk kliknięć">🔇</button>
     <button type="button" class="style-btn" id="styleBtn" aria-pressed="false">✨ Liquid Glass</button>
     <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
   </div>
@@ -410,6 +467,7 @@
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" onclick="openWinErr()">Zagraj na Roblox</button>
         <a href="https://discord.gg/m7MHXKcRma" class="btn btn-discord" target="_blank" rel="noopener">Dołącz na Discord</a>
+        <a href="https://www.roblox.com/share/g/1053268655" class="btn btn-group" target="_blank" rel="noopener">Dołącz do grupy na Roblox</a>
         <a href="#o-grze" class="btn btn-ghost">Dowiedz się więcej</a>
       </div>
       <div class="stats">
@@ -443,6 +501,23 @@
     </div>
   </section>
 
+  <!-- JAK ZACZĄĆ -->
+  <section id="start" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Start</span>
+        <h2>Jak zacząć grać?</h2>
+        <p>Trzy proste kroki i jesteś w mieście.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="step-num">1</div><h3>Dołącz z grupy</h3></div>
+        <div class="card"><div class="step-num">2</div><h3>Wejdź do NovaRP</h3><p>Kliknij przycisk „Zagraj na Roblox” na tej stronie i dołącz do gry.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Stwórz postać</h3><p>Wybierz wygląd i zawód, przeczytaj zasady i ruszaj w miasto.</p></div>
+      </div>
+    </div>
+      <p class="age" style="text-align: center; margin-top: 28px;">⚠️ Tymczasowo: gra jest dla osób w wieku 16+</p>
+  </section>
+
   <!-- TWÓRCY -->
   <section id="tworcy">
     <div class="container">
@@ -468,19 +543,19 @@
         <span class="eyebrow">Terminal</span>
         <h2>Kto to zrobił?</h2>
       </div>
-      <div class="monitor">
-        <div class="screen">
-          <pre class="term" id="term"></pre>
-          <div class="live" id="live">
-            <div>&gt; Serwer: <span id="srvStatus">ONLINE 🟢</span></div>
-            <div>&gt; Strona online od: <span id="uptime">--</span></div>
-            <div>&gt; Ekipa: <span id="staff" class="staff-line">--</span></div>
+      <div class="term-window">
+          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">novarp-system@terminal:~$</span></div>
+          <div class="term-body">
+            <pre class="term" id="term"></pre><span class="cursor">▌</span>
+            <div class="live" id="live">
+              <div class="tbox-row">
+                <div class="tbox"><div class="tlabel">Status serwera</div><div class="tval green">● <span id="srvStatus">ONLINE 🟢</span></div></div>
+                <div class="tbox"><div class="tlabel">Czas od startu (22.12.2026 21:00)</div><div class="tval" id="uptime">--</div></div>
+              </div>
+              <div class="tbox wide"><div class="tlabel">Aktywna ekipa</div><div class="tval red" id="staff">--</div></div>
+            </div>
           </div>
-          <span class="cursor">▌</span>
         </div>
-        <div class="stand"></div>
-        <div class="base"></div>
-      </div>
     </div>
   </section>
 
@@ -554,42 +629,18 @@
   <!-- FAQ -->
   <section id="bugsquad" class="alt">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Rekrutacja</span>
-        <h2>Dołącz do BugSquad 🐞</h2>
-        <p>Chcesz mieć realny wpływ na jakość naszych aktualizacji? BugSquad to specjalna grupa testerów odpowiedzialnych za wykrywanie i zgłaszanie błędów w grze.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>🛠️ Czym zajmuje się BugSquad?</h3>
-          <ul class="checklist">
-            <li>Testowaniem nowych aktualizacji i funkcji</li>
-            <li>Wyszukiwaniem błędów oraz problemów technicznych</li>
-            <li>Przygotowywaniem zgłoszeń z informacjami o błędach</li>
-            <li>Współpracą z zespołem QA oraz deweloperami</li>
-            <li>Pomaganiem w ulepszaniu gry i kolejnych aktualizacji</li>
-          </ul>
+      <div class="bug-panel">
+        <div class="bug-head">
+          <h2 class="bug-title"><span class="w">Bug</span><span class="s">Squad</span></h2>
+          <span class="pill">miejsca wolne <i></i></span>
         </div>
-        <div class="card">
-          <h3>🎖️ Co oferujemy?</h3>
-          <ul class="checklist">
-            <li>Specjalną rolę <strong>@🐞・BUG SQUAD</strong></li>
-            <li>Dostęp do dedykowanego kanału zgłoszeń</li>
-            <li>Bezpośredni kontakt z zespołem</li>
-            <li>Możliwość aktywnego uczestniczenia w rozwoju gry</li>
-            <li>Szansę na wpływanie na jakość przyszłych aktualizacji</li>
-          </ul>
+        <p class="bug-lead">Chcesz mieć realny wpływ na jakość naszych aktualizacji? Dołącz do grupy testerów odpowiedzialnych za wykrywanie i zgłaszanie błędów w grze.</p>
+        <div class="bug-cards">
+          <div class="bug-card"><h3>🔍 Czym się zajmują?</h3><p>Testowaniem nowych aktualizacji i funkcji, wyszukiwaniem błędów i przygotowywaniem zgłoszeń.</p></div>
+          <div class="bug-card"><h3>🎖️ Co oferują?</h3><p>Rolę @🐞・BUG SQUAD, dedykowany kanał zgłoszeń i bezpośredni kontakt z zespołem.</p></div>
+          <div class="bug-card"><h3>✅ Kogo szukają?</h3><p>Aktywnych, spostrzegawczych osób, które zauważą nawet drobne błędy. Nie musisz być profesjonalnym testerem.</p><span class="age">Wymagany wiek: 16+</span></div>
         </div>
-        <div class="card">
-          <h3>🔍 Kogo szukamy?</h3>
-          <p>Poszukujemy aktywnych, odpowiedzialnych i spostrzegawczych osób, które potrafią dokładnie testować grę, zauważać nawet drobne błędy i rzetelnie je zgłaszać.</p>
-          <p style="margin-top: 12px;">Nie musisz być profesjonalnym testerem. Liczą się chęci, zaangażowanie i aktywność!</p>
-          <p style="margin-top: 12px; color: var(--text); font-weight: 600;">Wiek: 16+</p>
-        </div>
-      </div>
-      <p style="text-align: center; margin-top: 36px; color: var(--muted);">Członkowie zespołu będą pomagać nam w sprawdzaniu nowych aktualizacji, wyszukiwaniu niedociągnięć oraz przekazywaniu informacji o problemach bezpośrednio do ekipy deweloperskiej.</p>
-      <div class="cta-actions" style="margin-top: 26px;">
-        <a href="https://discord.gg/m7MHXKcRma" class="btn btn-discord" target="_blank" rel="noopener">Zgłoś się na Discordzie</a>
+        <a href="https://discord.gg/m7MHXKcRma" class="btn btn-primary bug-btn" target="_blank" rel="noopener">Złóż podanie na Discordzie</a>
       </div>
     </div>
   </section>
@@ -618,7 +669,7 @@
       </details>
       <details>
         <summary>Czy mogę zostać testerem?</summary>
-        <p>Wszystkie miejsca w BugSquad są obecnie zajęte, ale możesz się zapisać. Dołącz na Discord i zgłoś chęć w kanale zgłoszeń.</p>
+        <p>Ranga Tester jest obecnie zajęta, ale <strong>miejsca w BugSquad są wolne</strong>. Dołącz na Discord i zgłoś chęć w kanale zgłoszeń.</p>
       </details>
     </div>
   </section>
@@ -851,14 +902,24 @@
   }
 
   var i = 0;
+  function scramble(el, text) {
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789ABCDEFZX#$%&@';
+    var frames = 0, total = text.length * 2;
+    clearInterval(el._t);
+    el._t = setInterval(function () {
+      var progress = Math.floor(frames / 2), out = '';
+      for (var k = 0; k < text.length; k++) {
+        out += k < progress ? text.charAt(k) : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+      }
+      el.textContent = out;
+      frames++;
+      if (frames > total) { clearInterval(el._t); el.textContent = text; }
+    }, 16);
+  }
   function rotate() {
     if (!staff) return;
-    staff.style.opacity = 0;
-    setTimeout(function () {
-      staff.textContent = STAFF[i % STAFF.length];
-      staff.style.opacity = 1;
-      i++;
-    }, 350);
+    scramble(staff, STAFF[i % STAFF.length]);
+    i++;
   }
 
   // pokaż licznik dopiero po wpisaniu tekstu w terminalu
@@ -868,9 +929,38 @@
       if (live) live.classList.add('show');
       tick(); rotate();
       setInterval(tick, 1000);
-      setInterval(rotate, 2800);
+      setInterval(rotate, 3200);
     }
   }, 300);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('soundBtn');
+  var on = false, ctx = null;
+  function tick() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1200, t);
+      o.frequency.exponentialRampToValueAtTime(600, t + 0.08);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.12);
+    } catch (err) {}
+  }
+  btn.addEventListener('click', function () {
+    on = !on;
+    btn.textContent = on ? '🔊' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) tick();
+  });
+  document.addEventListener('click', function (e) {
+    if (on && e.target.closest('.btn, .style-btn, .win-ok, .menu-btn, .card, summary, #menu a')) tick();
+  });
 })();
 </script>
 </body>
